@@ -506,6 +506,7 @@ html:has(.wall) .nav {
   }
 
   .crumb-panel button {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .55);
     display: block;
     padding: 4px 0;
     line-height: 1.5;
@@ -607,4 +608,22 @@ html:has(.wall) .nav {
   .crumb .car {
     transition: none;
   }
+}
+
+/* once the room is visibly red, red subnav text turns white so it stays legible */
+.subNav li a,
+.crumb .s,
+.crumb-panel .subs button {
+  transition: color .3s ease;
+}
+
+.nav.is-red .subNav li a,
+.nav.is-red .crumb .s,
+.nav.is-red .crumb-panel .subs button {
+  color: rgba(255, 255, 255, .7);
+}
+
+.nav.is-red .subNav li a.active,
+.nav.is-red .crumb-panel .subs button.active {
+  color: #fff;
 }

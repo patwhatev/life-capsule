@@ -17,6 +17,8 @@ import SECTIONS from "./sections";
 import { RoomContext } from "./room";
 
 const SCROLL_RED = 0.06;
+// past this much red, red subnav text stops reading against the room and turns white
+const RED_TEXT_LIMIT = 60;
 
 function Site() {
   const [red, setRed] = useState(0);
@@ -46,7 +48,7 @@ function Site() {
 
   return (
     <RoomContext.Provider value={setRoom}>
-      <div className="nav" style={{ background: `rgb(${red}, 0, 0)`, "--r": red }}>
+      <div className={`nav${red > RED_TEXT_LIMIT ? " is-red" : ""}`} style={{ background: `rgb(${red}, 0, 0)`, "--r": red }}>
         <div className="top" ref={top}>
           <h1><a href="/#">patrickroberteverman</a></h1>
           <MobileNav />
