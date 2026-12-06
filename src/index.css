@@ -217,11 +217,19 @@ img {
   margin: auto;
 }
 
-.hometext {
-	width: 50%;
-	text-align: center;
-	right: 0;
-	font-size: .8em;
+/* the home print hangs in the same image area as the galleries, and its text reads below it */
+.content:has(.home) {
+  margin-left: var(--content-left-sub);
+}
+
+.home .hometext {
+  width: auto;
+  max-width: 56ch;
+  margin: 0 auto;
+  padding: 8px 0 120px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.7;
 }
 
 .gallery img, gallery iframe {
@@ -295,7 +303,8 @@ img {
   }
 
   .content,
-  .content:has(.subNav) {
+  .content:has(.subNav),
+  .content:has(.home) {
     margin: 0;
     padding: 0 16px;
   }
@@ -337,6 +346,10 @@ img {
   .hometrack, .hometext, .homephoto {
     width: 100%;
     padding: 24px 0;
+  }
+
+  .home .hometext {
+    padding: 8px 0 64px;
   }
 
   .writing {
