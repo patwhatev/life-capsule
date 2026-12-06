@@ -5,6 +5,7 @@
 //
 // To add an album later: append { "id": <bandcamp album id> } under the artist in albums.json
 // and run the script again. The album id is the number in any Bandcamp embed code (album=123...).
+// Extra fields you add by hand, like "video": "<youtube embed url>", are kept on refresh.
 
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
@@ -51,9 +52,10 @@ const seed = process.argv.includes("--seed") || !existsSync(OUT)
 const out = {};
 for (const [artist, albums] of Object.entries(seed)) {
   out[artist] = [];
-  for (const { id } of albums) {
+  for (const album of albums) {
     try {
-      out[artist].push(await fetchAlbum(id));
+      // keep hand-added fields (e.g. "video") and refresh the rest from Bandcamp
+      out[artist].push({ ...album, ...(await fetchAlbum(album.id)) });
       process.stdout.write(".");
     } catch (e) {
       console.error(`\n${artist}: ${e.message}`);

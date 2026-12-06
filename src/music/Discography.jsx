@@ -80,6 +80,16 @@ function Discography({ artist }) {
                 ))}
               </ol>
             )}
+            {a.id === openId && a.video && (
+              <div className="disco-video">
+                <iframe
+                  src={a.video}
+                  title={`${a.title} video`}
+                  allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                  allowFullScreen
+                />
+              </div>
+            )}
           </li>
         ))}
       </ul>
