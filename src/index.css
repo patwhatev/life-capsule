@@ -639,3 +639,173 @@ html:has(.wall) .nav {
 .nav.is-red .crumb-panel .subs button.active {
   color: #fff;
 }
+
+/* ---------- discography (music/Discography.jsx) ---------- */
+/* albums read like the main nav, the open album's tracks nest under it like a subnav,
+   and the open album's cover + Bandcamp's slim player sit beside the list */
+.disco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+  grid-template-areas: "list now";
+  gap: 48px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px 0 80px;
+  text-align: left;
+}
+
+.disco-now {
+  grid-area: now;
+  position: sticky;
+  top: calc(var(--top-h, 60px) + 16px);
+  align-self: start;
+}
+
+.content .disco-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin: 0 0 14px;
+}
+
+.disco p {
+  margin: 0;
+}
+
+.disco .disco-title {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.disco .disco-meta {
+  font-size: 12px;
+  color: rgba(238, 238, 238, .6);
+  margin: 2px 0 12px;
+}
+
+.disco-player {
+  display: block;
+  width: 100%;
+  height: 42px;
+  border: 0;
+}
+
+.disco .disco-hint {
+  margin-top: 8px;
+  font-size: 11px;
+  text-transform: none;
+  color: rgba(238, 238, 238, .5);
+}
+
+.disco-hint a {
+  color: #eee;
+}
+
+.disco-list {
+  grid-area: list;
+  margin: 0;
+  padding: 0;
+}
+
+.content .disco-list li {
+  margin: 0;
+}
+
+.disco-list > li + li {
+  margin-top: 4px;
+}
+
+.disco button {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-family: "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: color .3s ease;
+}
+
+.disco button:focus-visible {
+  outline: 1px solid #666;
+  outline-offset: 2px;
+}
+
+.disco-album {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #bdbdbd;
+}
+
+.disco-album:hover,
+.disco-album.active {
+  color: #fff;
+}
+
+.disco-year,
+.disco-time {
+  font-weight: normal;
+  font-size: 11px;
+  color: rgba(238, 238, 238, .45);
+}
+
+.disco-tracks {
+  margin: 6px 0 16px;
+  padding: 0 0 0 18px;
+}
+
+.disco-track {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgb(169, 0, 0);
+}
+
+.disco-track:hover,
+.disco-track.active {
+  color: #fff;
+}
+
+/* same legibility rule as the subnav once the room turns red */
+.nav.is-red .disco-track {
+  color: rgba(255, 255, 255, .7);
+}
+
+.nav.is-red .disco-track.active,
+.nav.is-red .disco-track:hover {
+  color: #fff;
+}
+
+@media only screen and (max-width: 900px) {
+  .disco {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "now" "list";
+    gap: 28px;
+    padding-top: 8px;
+  }
+
+  .disco-now {
+    position: static;
+  }
+
+  .content .disco-cover {
+    max-width: 260px;
+  }
+
+  .disco-album,
+  .disco-track {
+    min-height: 40px;
+    align-items: center;
+  }
+}
