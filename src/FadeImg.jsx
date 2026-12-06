@@ -7,8 +7,12 @@ function FadeImg({ className = "", ...props }) {
 
   const reveal = e => {
     const img = e.currentTarget;
+    const show = () => setLoaded(true);
+    // the bytes are all here once onLoad fires; decode() just avoids a paint hitch.
+    // If decode never settles (some browsers stall it for offscreen images), show anyway.
+    const fallback = setTimeout(show, 800);
     const decoded = img.decode ? img.decode().catch(() => {}) : Promise.resolve();
-    decoded.then(() => setLoaded(true));
+    decoded.then(() => { clearTimeout(fallback); show(); });
   };
 
   return (

@@ -1,6 +1,6 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
 import React, { Component } from "react";
-import FadeImg from "../FadeImg";
+import Gallery from "../Gallery";
 
 const albums = [
                   "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/f6936f36-7e2a-489b-b301-e2666d064a2c/000001340033.jpg?format=1500w",
@@ -15,11 +15,7 @@ class Bronson
  extends Component {
   render() {
     return (
-      <div className="gallery">
-          {albums.map(image => (
-            <FadeImg src={image} />
-          ))}         
-      </div>
+      <Gallery images={albums} label="2024" />
     );
   }
 }

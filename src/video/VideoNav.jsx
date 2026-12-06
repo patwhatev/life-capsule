@@ -4,30 +4,12 @@ import {
   Route,
   NavLink
 } from "react-router-dom";
+import { subsOf } from "../sections";
 import Skateboarding from "./Skateboarding";
 import Why7not from "./Why7not";
 
 
-const videos = [
-  {
-    name: 'skateboarding',
-    className: 'Skateboarding',
-    id: 'skateboarding',
-    description: 'The content, all goes, right here, : )',
-    resources: [
-      'https://miro.medium.com/max/10944/1*9wHrewC1Dyf2Au_qEqwWcg.jpeg'
-    ]
-  },
-  {
-    name: 'why7not',
-    className: 'Why7not',
-    id: 'why7not',
-    description: 'The content, all goes, right here, : )',
-    resources: [
-      'https://miro.medium.com/max/10944/1*9wHrewC1Dyf2Au_qEqwWcg.jpeg'
-    ]
-  }
-]
+const videos = subsOf("video");
 
 class VideoNav extends Component {
   render() {

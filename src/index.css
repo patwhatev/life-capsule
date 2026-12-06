@@ -5,6 +5,7 @@ html {
 :root {
   /* desktop sidebar: main nav column, then subnav column, then content */
   --nav-left: 32px;
+  --nav-top: 76px;
   --nav-width: 150px;
   --subnav-width: 170px;
   --column-gap: 24px;
@@ -33,7 +34,7 @@ h1, h2, p, ul, li {
 .header {
 	position: fixed;
 	left: var(--nav-left);
-	top: 120px;
+	top: var(--nav-top);
 	width: var(--nav-width);
 	margin: 0;
 	padding: 0;
@@ -42,7 +43,7 @@ h1, h2, p, ul, li {
 .subNav {
 	position: fixed;
 	left: var(--subnav-left);
-	top: 120px;
+	top: var(--nav-top);
 	width: var(--subnav-width);
 	display: block;
 	text-align: left;
@@ -80,6 +81,31 @@ h1 a {
 h1 a:hover {
   text-decoration: none;
   color:#eee;
+}
+
+/* Bootstrap also styles .nav as a flex row; the site wrapper is a plain block.
+   The title bar is fixed, so the page starts below it. */
+.nav {
+  display: block;
+  padding-top: var(--top-h, 60px);
+}
+
+/* fixed title bar, painted in the room colour so nothing shows through it */
+.top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: rgb(var(--r, 0) 0 0);
+}
+
+html {
+  scroll-padding-top: var(--top-h, 60px);
+}
+
+.top h1 {
+  padding: 10px var(--nav-left);
 }
 
 .content{
@@ -147,8 +173,7 @@ h1 a:hover {
 }
 
 .sub-content {
-  padding: 20px;
-  display: inline;
+  display: block;
 }
 .sub-content h2 {
   padding: 0;
@@ -227,7 +252,7 @@ img {
 }
 
 #swa-page{
-    padding-top: 300px;
+    padding-top: 0;
     margin-left: auto;
     margin-right: auto;
     width: 28em;
@@ -264,8 +289,9 @@ img {
     margin: 0;
   }
 
-  .subNav li {
-    list-style-type: none;
+  .header,
+  .subNav {
+    display: none;
   }
 
   .content,
@@ -326,5 +352,259 @@ img {
   .boner-pills {
     margin: 0 -16px;
     grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  }
+}
+
+/* ---------- videos keep their real shape ---------- */
+.gallery iframe[src*="youtube"],
+.gallery iframe[src*="vimeo"] {
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+/* ---------- desktop: photos hang one per screen (Gallery.jsx) ---------- */
+html:has(.wall) {
+  scroll-snap-type: y proximity;
+}
+
+/* the top of the page is a resting point too, so loading never jumps to a print */
+html:has(.wall) .nav {
+  scroll-snap-align: start;
+}
+
+.wall .slot {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+}
+
+/* the first print sits in the space under the title and never pulls the page down on load */
+.wall .slot:first-child {
+  min-height: calc(100vh - var(--top-h, 60px));
+  scroll-snap-align: none;
+}
+
+.wall figure {
+  margin: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.content .wall img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 68vh;
+  margin: 0;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+}
+
+.wall figcaption,
+.viewer .foot {
+  font-family: "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: rgba(238, 238, 238, .55);
+}
+
+.wall figcaption {
+  font-size: 11px;
+}
+
+/* the mobile breadcrumb only exists below 900px */
+.crumbs {
+  display: none;
+}
+
+/* ---------- mobile: breadcrumb nav + tap-through viewer ---------- */
+@media only screen and (max-width: 900px) {
+  .nav {
+    min-height: 100svh;
+    transition: background-color .35s ease;
+  }
+
+  .top {
+    transition: background-color .35s ease;
+  }
+
+  .crumbs {
+    display: block;
+    position: relative;
+    padding: 0 16px 4px;
+  }
+
+  .crumbs button {
+    font-family: "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #eee;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .crumb {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+  }
+
+  .crumb .sep {
+    color: #666;
+  }
+
+  .crumb .s {
+    color: rgb(169, 0, 0);
+  }
+
+  .crumb .car {
+    font-size: 11px;
+    color: #888;
+    transition: transform .2s;
+  }
+
+  .crumb:has([aria-expanded="true"]) .car {
+    transform: rotate(180deg);
+  }
+
+  .crumb-backdrop {
+    position: fixed;
+    inset: 0;
+  }
+
+  /* same room colour as the page, slightly see-through */
+  .crumb-panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: calc(100svh - var(--top-h, 110px));
+    padding: 8px 0 24px;
+    background: rgb(var(--r, 0) 0 0 / .6);
+    text-align: left;
+  }
+
+  .crumb-panel ul {
+    margin: 0;
+    padding: 0 16px;
+  }
+
+  .crumb-panel li {
+    list-style: none;
+  }
+
+  .crumb-panel button {
+    display: block;
+    padding: 4px 0;
+    line-height: 1.5;
+    color: #bdbdbd;
+  }
+
+  .crumb-panel .subs button {
+    color: rgb(169, 0, 0);
+  }
+
+  .crumb-panel button.active {
+    color: #fff;
+  }
+
+  .viewer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    height: calc(100svh - var(--top-h, 110px));
+  }
+
+  .viewer .view {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    padding: 28px 24px 16px;
+  }
+
+  .content .viewer .view img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 82%;
+    transition: opacity .18s ease;
+  }
+
+  .content .viewer .view img.is-fading {
+    opacity: 0;
+  }
+
+  .viewer .zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: none;
+    border: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .viewer .zone:focus {
+    outline: none;
+  }
+
+  .viewer .zone.prev {
+    left: 0;
+    width: 35%;
+  }
+
+  .viewer .zone.next {
+    right: 0;
+    width: 65%;
+  }
+
+  .viewer .foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 24px 16px;
+    font-size: 10px;
+  }
+
+  .viewer .ticks {
+    flex: 1;
+    display: flex;
+    gap: 3px;
+  }
+
+  .viewer .ticks i {
+    flex: 1;
+    height: 1px;
+    background: rgba(238, 238, 238, .25);
+  }
+
+  .viewer .ticks i.on {
+    background: #eee;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.wall) {
+    scroll-snap-type: none;
+  }
+
+  .content .viewer .view img,
+  .crumb .car {
+    transition: none;
   }
 }

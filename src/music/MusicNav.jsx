@@ -4,6 +4,7 @@ import {
   Route,
   NavLink
 } from "react-router-dom";
+import { subsOf } from "../sections";
 import Bluebird from "./Bluebird";
 import Catcher from "./Catcher";
 import Horses from "./Horses";
@@ -13,49 +14,7 @@ import Patwhatev from "./Patwhatev";
 import PatrickEverman from "./PatrickEverman";
 import SaintWithAcne from "./SaintWithAcne";
 
-const music = [
-  {
-    name: 'Saint With Acne',
-    className: 'SaintWithAcne',
-    id: 'SaintWithAcne',
-  },
-  {
-    name: 'PatrickEverman',
-    className: 'PatrickEverman',
-    id: 'PatrickEverman',
-  },
-  {
-    name: 'Patwhatev',
-    className: 'Patwhatev',
-    id: 'Patwhatev',
-  },
-  {
-    name: 'Why7Not',
-    className: 'Why7Not',
-    id: 'Why7Not',
-  },
-  {
-    name: 'Bluebird',
-    className: 'Bluebird',
-    id: 'Bluebird',
-  },
-  {
-    name: 'Bronson',
-    className: 'Bronson',
-    id: 'Bronson',
-  },
-  {
-    name: 'Catcher',
-    className: 'Catcher',
-    id: 'Catcher',
-  },
-  {
-    name: 'Horses',
-    className: 'Horses',
-    id: 'Horses',
-  },
-  
-]
+const music = subsOf("music");
 
 class MusicNav extends Component {
   render() {

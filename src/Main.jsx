@@ -1,61 +1,82 @@
-import React, { Component } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   Routes,
   Route,
   NavLink,
-  HashRouter
+  HashRouter,
+  useLocation
 } from "react-router-dom";
 import Home from "./Home";
 import Music from "./music/Music";
 import Photographs from "./photos/Photographs";
 import Video from "./video/Video";
-import Sculpture from "./sculpture/Sculpture";
 import Writing from "./writing/Writing";
 import BonerPills from "./bonerpills/BonerPills";
+import MobileNav from "./MobileNav";
+import SECTIONS from "./sections";
+import { RoomContext } from "./room";
 
-class Main extends Component {
-  state = {
-    v: '0'
-  }
+const SCROLL_RED = 0.06;
 
-  listenScrollEvent = e => {
-    this.setState({v: window.scrollY});
-  }
+function Site() {
+  const [red, setRed] = useState(0);
+  const location = useLocation();
+  const top = useRef(null);
 
-  componentDidMount() {
-    window.addEventListener('scroll', this.listenScrollEvent)
-  }
+  // mobile viewer + menu fill whatever height the header leaves
+  useLayoutEffect(() => {
+    const el = top.current;
+    const ro = new ResizeObserver(() => {
+      document.documentElement.style.setProperty("--top-h", `${el.offsetHeight}px`);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
-  render() {
-  let scrollColor = `rgb(${this.state.v *.06}, 0, 0)`;
+  const setRoom = useCallback(v => setRed(Math.min(255, Math.max(0, v))), []);
 
-    return (
-        <HashRouter>
+  useEffect(() => {
+    const onScroll = () => setRoom(window.scrollY * SCROLL_RED);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [setRoom]);
 
-        <div className="nav" style={{background: scrollColor}}>
-          <h1></h1>
+  // each page starts at the top, in a black room
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); setRoom(0); }, [location.pathname, setRoom]);
+
+  return (
+    <RoomContext.Provider value={setRoom}>
+      <div className="nav" style={{ background: `rgb(${red}, 0, 0)`, "--r": red }}>
+        <div className="top" ref={top}>
           <h1><a href="/#">patrickroberteverman</a></h1>
-          <ul className="header">
-            <li><NavLink to="/music">Music</NavLink></li>
-            <li><NavLink to="/photos">Photographs</NavLink></li>
-            <li><NavLink to="/video">Video</NavLink></li>
-            <li><NavLink to="/writing">Writing</NavLink></li>
-            <li><NavLink to="/boner-pills">Boner Pills</NavLink></li>
-          </ul>
-          <div className="content">
-            <Routes>
-              <Route path="/" element={<Home/>}/>
-              <Route path="/music/*" element={<Music/>}/>
-              <Route path="/photos/*" element={<Photographs/>}/>
-              <Route path="/video/*" element={<Video/>}/>
-              <Route path="/writing/*" element={<Writing/>}/>
-              <Route path="/boner-pills" element={<BonerPills/>}/>
-            </Routes>
-          </div>
+          <MobileNav />
         </div>
-      </HashRouter>
-    );
-  }
+        <ul className="header">
+          {SECTIONS.map(({ name, path }) => (
+            <li key={path}><NavLink to={`/${path}`}>{name}</NavLink></li>
+          ))}
+        </ul>
+        <div className="content">
+          <Routes>
+            <Route path="/" element={<Home/>}/>
+            <Route path="/music/*" element={<Music/>}/>
+            <Route path="/photos/*" element={<Photographs/>}/>
+            <Route path="/video/*" element={<Video/>}/>
+            <Route path="/writing/*" element={<Writing/>}/>
+            <Route path="/boner-pills" element={<BonerPills/>}/>
+          </Routes>
+        </div>
+      </div>
+    </RoomContext.Provider>
+  );
 }
- 
+
+function Main() {
+  return (
+    <HashRouter>
+      <Site />
+    </HashRouter>
+  );
+}
+
 export default Main;
