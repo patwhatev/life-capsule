@@ -114,9 +114,12 @@ class Bronson
   render() {
     return (
       <div>
-          {albums.map(image => (
-            <p className="writing">{image}</p>
-          ))}         
+          {albums.map((text, i) => (
+            <React.Fragment key={i}>
+              {i > 0 && <div className="writing-break" aria-hidden="true">{"+ ".repeat(7).trim()}</div>}
+              <p className="writing">{text}</p>
+            </React.Fragment>
+          ))}
       </div>
     );
   }

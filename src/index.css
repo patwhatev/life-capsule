@@ -809,3 +809,43 @@ html:has(.wall) .nav {
     align-items: center;
   }
 }
+
+/* ---------- writing: a row of seven crosses between pieces ---------- */
+.writing-break {
+  font-family: "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1.1em;
+  /* letter-spacing trails the last glyph; pull it back so the row is truly centred */
+  margin: 0 -1.1em 0 0;
+  text-align: center;
+  color: rgba(238, 238, 238, .45);
+  white-space: pre;
+  user-select: none;
+}
+
+/* ---------- photo blurbs ---------- */
+.wall figcaption {
+  max-width: 40ch;
+  text-align: right;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media only screen and (max-width: 900px) {
+  .viewer .cap {
+    min-height: 1.5em;
+    margin: 0 24px;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: right;
+    text-transform: none;
+    color: rgba(238, 238, 238, .6);
+    transition: opacity .18s ease;
+  }
+
+  .viewer .cap.is-fading {
+    opacity: 0;
+  }
+}
