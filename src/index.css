@@ -461,6 +461,18 @@ html:has(.wall) .nav {
     min-height: 44px;
   }
 
+  /* home page: no section yet, so the breadcrumb is just three arrows */
+  .crumb .arrows {
+    font-size: 16px;
+    letter-spacing: 4px;
+    color: #bbb;
+  }
+
+  .crumb .arrows[aria-expanded="true"] span {
+    display: inline-block;
+    transform: rotate(180deg);
+  }
+
   .crumb .sep {
     color: #666;
   }

@@ -47,8 +47,13 @@ function MobileNav() {
   return (
     <nav className="crumbs" aria-label="Sections">
       <div className="crumb">
-        <button aria-expanded={menu === "cat"} onClick={() => toggle("cat")}>
-          {shown ? shown.name : "Menu"}
+        <button
+          className={shown ? "" : "arrows"}
+          aria-expanded={menu === "cat"}
+          aria-label={shown ? undefined : "Sections"}
+          onClick={() => toggle("cat")}
+        >
+          {shown ? shown.name : <span aria-hidden="true">&#9662;&#9662;&#9662;</span>}
         </button>
         {shown && shown.subs.length > 0 && (
           <>
@@ -58,7 +63,7 @@ function MobileNav() {
             </button>
           </>
         )}
-        <span className="car" aria-hidden="true">&#9662;</span>
+        {shown && <span className="car" aria-hidden="true">&#9662;</span>}
       </div>
 
       {menu && (
