@@ -217,19 +217,66 @@ img {
   margin: auto;
 }
 
-/* the home print hangs in the same image area as the galleries, and its text reads below it */
+/* ---------- home ---------- */
+/* equal margins both sides, so the home page centres on the screen itself */
 .content:has(.home) {
-  margin-left: var(--content-left-sub);
+  margin: 0 var(--content-left);
 }
 
-.home .hometext {
+/* the first print lands dead-centre in the viewport, under the see-through title bar
+   (pulled up by the bar's height so the centre is the screen's, not the space below it) */
+.home-print {
+  height: 100vh;
+  margin-top: calc(-1 * var(--top-h, 60px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content .home-print img {
   width: auto;
-  max-width: 56ch;
+  height: auto;
+  max-width: 100%;
+  max-height: 68vh;
+  margin: 0;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+}
+
+/* the story, told a sentence at a time: lowercase, close, one line lit */
+.confession {
+  max-width: 32ch;
   margin: 0 auto;
-  padding: 8px 0 120px;
+  padding: 14vh 0 42vh;
+  text-align: left;
+  font-size: 20px;
+}
+
+.content .confession p {
+  margin: 0 0 22vh;
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 300;
+  text-transform: lowercase;
+  color: #eee;
+  opacity: .3;
+  transition: opacity .6s ease;
+}
+
+.content .confession p.is-lit {
+  opacity: 1;
+}
+
+.confession-end {
   text-align: center;
-  font-size: 15px;
-  line-height: 1.7;
+  font-family: "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  color: rgba(238, 238, 238, .45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content .confession p {
+    transition: none;
+  }
 }
 
 .gallery img, gallery iframe {
@@ -348,8 +395,18 @@ img {
     padding: 24px 0;
   }
 
-  .home .hometext {
-    padding: 8px 0 64px;
+  .home-print {
+    height: 100svh;
+  }
+
+  .confession {
+    max-width: none;
+    padding: 10vh 8px 40vh;
+  }
+
+  .content .confession p {
+    margin-bottom: 18vh;
+    font-size: 18px;
   }
 
   .writing {
