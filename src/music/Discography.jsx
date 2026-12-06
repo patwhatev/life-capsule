@@ -48,7 +48,7 @@ function Discography({ artist }) {
             seamless
           />
           <p className="disco-hint">
-            Press play in the strip ·{" "}
+            {trackId ? "Press play to start from this song" : "Press play to hear the whole album"} ·{" "}
             <a href={open.url} target="_blank" rel="noreferrer">Bandcamp ↗</a>
           </p>
         </div>
