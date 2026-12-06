@@ -2,13 +2,8 @@ import Carousel from 'react-bootstrap/Carousel'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import React, { Component } from "react";
 import FadeImg from "../FadeImg";
+import VideoPlayer from "./VideoPlayer";
 
-const videos = [
-                "https://www.youtube.com/embed/326Iq4CJoxc?controls=0",
-                "https://www.youtube.com/embed/ustZO46Tla8?controls=0",
-                "https://www.youtube.com/embed/Zh_5T5t1CW8?controls=0",
-                "https://player.vimeo.com/video/275150933?color=FFF&title=0&byline=0&portrait=0"
-            ];
 
 const gifs = [
 			"https://static1.squarespace.com/static/53667a41e4b0e77173cb3dd1/5dedd3e7d4078151fc84ad85/5dedd3e7d4078151fc84ad87/1575867375472/fil.gif?format=1000w",
@@ -47,11 +42,7 @@ class Bronson
   render() {
     return (
       	<React.Fragment>
-      		<div className="gallery">
-      		    {videos.map(image => (
-      		      <iframe width="430" height="249" src={image} frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
-      		    ))}         
-      		</div>
+      		<VideoPlayer set="skateboarding" />
 
       		<div className="gallery-gif">
       		    {gifs.map(image => (
