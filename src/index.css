@@ -3,6 +3,9 @@ html {
 }
 
 :root {
+  /* body text: Newsreader Light, lowercase, small and tightly set (a quiet voice) */
+  --body-font: "Newsreader", Georgia, "Times New Roman", serif;
+
   /* desktop sidebar: main nav column, then subnav column, then content */
   --nav-left: 32px;
   --nav-top: 76px;
@@ -496,18 +499,6 @@ html:has(.wall) .nav {
     align-items: center;
     gap: 8px;
     min-height: 44px;
-  }
-
-  /* home page: no section yet, so the breadcrumb is just three arrows */
-  .crumb .arrows {
-    font-size: 16px;
-    letter-spacing: 4px;
-    color: #bbb;
-  }
-
-  .crumb .arrows[aria-expanded="true"] span {
-    display: inline-block;
-    transform: rotate(180deg);
   }
 
   .crumb .sep {
@@ -1012,4 +1003,159 @@ html:has(.wall) .nav {
   .disco-video {
     margin-left: 0;
   }
+}
+
+/* ---------- body text: Newsreader Light, lowercase, small and tight ---------- */
+/* everything that is prose (home story, writing, photo blurbs, video descriptions);
+   titles, nav and lists stay in Helvetica caps */
+.home .hometext p,
+.content p.writing,
+.wall figcaption,
+.viewer .cap,
+.vplayer .vdesc {
+  font-family: var(--body-font);
+  font-weight: 300;
+  font-optical-sizing: auto;
+  text-transform: lowercase;
+  letter-spacing: 0;
+}
+
+.home .hometext,
+.content p.writing {
+  font-size: 15px;
+  line-height: 1.45;
+  color: #e4e4e4;
+}
+
+.home .hometext {
+  max-width: 44ch;
+}
+
+.home .hometext p {
+  margin: 0;
+}
+
+.content p.writing {
+  width: auto;
+  max-width: 44ch;
+  margin: 0 auto;
+  padding: 72px 0;
+}
+
+.wall figcaption,
+.viewer .cap {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.vplayer .vdesc {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+@media only screen and (max-width: 900px) {
+  .content p.writing {
+    padding: 40px 0;
+  }
+}
+
+/* ---------- mobile home: the loop (photo, text, crosses, forever) ---------- */
+@media only screen and (max-width: 900px) {
+  html:has(.mhome) {
+    overscroll-behavior: none;
+  }
+
+  /* full screen under the title bar; the edges darken (--m: 0 on landing, 1 once you leave)
+     like the curved face of a rolling lock */
+  .drum {
+    --m: 0;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to bottom,
+      rgba(0, 0, 0, calc(1 - var(--m))) 12%,
+      rgba(0, 0, 0, calc(1 - var(--m) * .75)) 20%,
+      rgba(0, 0, 0, calc(1 - var(--m) * .3)) 32%,
+      #000 44%, #000 60%,
+      rgba(0, 0, 0, calc(1 - var(--m) * .3)) 74%,
+      rgba(0, 0, 0, calc(1 - var(--m) * .75)) 88%,
+      rgba(0, 0, 0, calc(1 - var(--m))) 100%);
+    mask-image: linear-gradient(to bottom,
+      rgba(0, 0, 0, calc(1 - var(--m))) 12%,
+      rgba(0, 0, 0, calc(1 - var(--m) * .75)) 20%,
+      rgba(0, 0, 0, calc(1 - var(--m) * .3)) 32%,
+      #000 44%, #000 60%,
+      rgba(0, 0, 0, calc(1 - var(--m) * .3)) 74%,
+      rgba(0, 0, 0, calc(1 - var(--m) * .75)) 88%,
+      rgba(0, 0, 0, calc(1 - var(--m))) 100%);
+  }
+
+  .drum::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lap {
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .lap-probe {
+    position: absolute;
+    left: 0;
+    right: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* the print sits dead-centre on the screen, as on landing */
+  .lap-print {
+    height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+  }
+
+  .content .lap-print img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 68svh;
+    margin: 0;
+  }
+
+  .content .lap p {
+    max-width: 44ch;
+    margin: 0 auto;
+    padding: 0 24px;
+    font-family: var(--body-font);
+    font-weight: 300;
+    font-optical-sizing: auto;
+    font-size: 15px;
+    line-height: 1.45;
+    text-transform: lowercase;
+    letter-spacing: 0;
+    color: #e4e4e4;
+  }
+
+  .content .lap p.is-left {
+    text-align: left;
+  }
+
+  .lap .writing-break {
+    padding: 56px 0 0;
+  }
+
+  /* the clue, far into the loop: the name dips once, then comes back */
+  html.name-calls .top h1 a {
+    animation: name-calls 1.8s ease-in-out;
+  }
+}
+
+@keyframes name-calls {
+  0%, 100% { opacity: 1; }
+  45% { opacity: .35; }
 }

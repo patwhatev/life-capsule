@@ -26,6 +26,13 @@ function MobileNav() {
     return () => window.removeEventListener("keydown", onKey);
   }, [menu]);
 
+  // home shows no breadcrumb; tapping the name (in Main) opens the section list
+  useEffect(() => {
+    const open = () => { setPending(current); setMenu(m => (m === "cat" ? null : "cat")); };
+    window.addEventListener("open-sections", open);
+    return () => window.removeEventListener("open-sections", open);
+  }, [current]);
+
   const toggle = which => {
     setPending(current);
     setMenu(m => (m === which ? null : which));
@@ -47,14 +54,11 @@ function MobileNav() {
   return (
     <nav className="crumbs" aria-label="Sections">
       <div className="crumb">
-        <button
-          className={shown ? "" : "arrows"}
-          aria-expanded={menu === "cat"}
-          aria-label={shown ? undefined : "Sections"}
-          onClick={() => toggle("cat")}
-        >
-          {shown ? shown.name : <span aria-hidden="true">&#9662;&#9662;&#9662;</span>}
-        </button>
+        {shown && (
+          <button aria-expanded={menu === "cat"} onClick={() => toggle("cat")}>
+            {shown.name}
+          </button>
+        )}
         {shown && shown.subs.length > 0 && (
           <>
             <span className="sep">/</span>
