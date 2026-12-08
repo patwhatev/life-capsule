@@ -35,7 +35,11 @@ function Site() {
     return () => ro.disconnect();
   }, []);
 
-  const setRoom = useCallback(v => setRed(Math.min(255, Math.max(0, v))), []);
+  // photographs hang in a room that stays black: no scroll red, no viewer red
+  const still = location.pathname.startsWith("/photos");
+  const stillRef = useRef(still);
+  stillRef.current = still;
+  const setRoom = useCallback(v => setRed(stillRef.current ? 0 : Math.min(255, Math.max(0, v))), []);
 
   useEffect(() => {
     const onScroll = () => setRoom(window.scrollY * SCROLL_RED);

@@ -18,12 +18,14 @@ const SECTIONS = [
     name: "Photographs",
     path: "photos",
     subs: [
+      { name: "2016", id: "2016" },
       { name: "2017", id: "2017" },
       { name: "2018", id: "2018" },
       { name: "2019", id: "2019" },
+      { name: "2021", id: "2021" },
       { name: "2023", id: "2023" },
       { name: "2024", id: "2024" },
-      { name: "tv", id: "paris" },
+      { name: "tv", id: "tv" },
     ],
   },
   {

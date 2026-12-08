@@ -2,15 +2,13 @@ import React, { Component } from "react";
 import {
   Routes,
   Route,
-  NavLink
+  NavLink,
+  Navigate
 } from "react-router-dom";
 import { subsOf } from "../sections";
-import P2017 from "./P2017";
-import P2018 from "./P2018";
-import P2019 from "./P2019";
+import PhotoSet from "./PhotoSet";
 import P2023 from "./P2023";
 import P2024 from "./P2024";
-import Paris from "./Paris";
 
 const paper = subsOf("photos");
 
@@ -29,12 +27,14 @@ class PhotographsNav extends Component {
 	  		</div>
   		  <div className="sub-content">
           <Routes>
-            <Route path="2017" element={<P2017/>}/>
-            <Route path="2018" element={<P2018/>}/>
-            <Route path="2019" element={<P2019/>}/>
+            {["2016", "2017", "2018", "2019", "2021"].map(y => (
+              <Route key={y} path={y} element={<PhotoSet id={y}/>}/>
+            ))}
             <Route path="2023" element={<P2023/>}/>
             <Route path="2024" element={<P2024/>}/>
-            <Route path="paris" element={<Paris/>}/>
+            <Route path="tv" element={<PhotoSet id="tv" label="TV"/>}/>
+            {/* old links */}
+            <Route path="paris" element={<Navigate to="/photos/tv" replace/>}/>
           </Routes>
   		  </div>
         </div>
